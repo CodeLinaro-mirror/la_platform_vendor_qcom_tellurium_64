@@ -232,6 +232,11 @@ service adsprpcd /system/vendor/bin/adsprpcd
     user media
     group media
 
+service hvdcp_opti /system/bin/hvdcp_opti
+    class main
+    user root
+    group root
+
 on property:init.svc.dts_configurator=stopped
     start dtseagleservice
 
