@@ -215,3 +215,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 PRODUCT_SUPPORTS_VERITY := true
 PRODUCT_SYSTEM_VERITY_PARTITION := /dev/block/bootdevice/by-name/system
+
+#Ethernet config file
+PRODUCT_COPY_FILES += \
+     frameworks/native/data/etc/android.hardware.ethernet.xml:system/etc/permissions/android.hardware.ethernet.xml
