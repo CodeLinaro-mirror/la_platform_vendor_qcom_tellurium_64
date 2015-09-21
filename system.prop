@@ -190,9 +190,6 @@ ro.cutoff_voltage_mv=3200
 #set device emmc size
 ro.emmc_size=16GB
 
-#set texture cache size
-ro.hwui.texture_cache_size=40
-
 #set the debug configuration for 8956/76
 persist.debug.8976.config=true
 
