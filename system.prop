@@ -186,4 +186,4 @@ ro.sys.fw.dex2oat_thread_count=4
 ro.cutoff_voltage_mv=3200
 
 #set texture cache size
-ro.hwui.texture_cache_size=40
+ro.hwui.texture_cache_size=72
