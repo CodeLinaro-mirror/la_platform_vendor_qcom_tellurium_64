@@ -103,6 +103,8 @@ TARGET_BOARD_SUFFIX := _64
 
 TARGET_LDPRELOAD := libNimsWrap.so
 
+TARGET_COMPILE_WITH_MSM_KERNEL := true
+
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
 
