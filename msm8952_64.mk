@@ -84,6 +84,8 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8952_32/audio_platform_info.xml:system/etc/audio_platform_info.xml \
     device/qcom/msm8952_32/audio_platform_info_extcodec.xml:system/etc/audio_platform_info_extcodec.xml \
     device/qcom/msm8952_64/aanc_tuning_mixer.txt:system/etc/aanc_tuning_mixer.txt
+    device/qcom/msm8952_64/aanc_tuning_mixer_wcd9330.txt:system/etc/aanc_tuning_mixer_wcd9330.txt
+    device/qcom/msm8952_64/aanc_tuning_mixer_wcd9335.txt:system/etc/aanc_tuning_mixer_wcd9335.txt
 
 
 #ANT+ stack
