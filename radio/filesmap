@@ -51,7 +51,7 @@ hyp.mbn.bak             /dev/block/bootdevice/by-name/hypbak
 
 # filename              location
 
-modem.*                 /dev/block/platform/bootdevice/by-name/modem
-wcnss.*                 /dev/block/platform/bootdevice/by-name/modem
-widevine.*              /dev/block/platform/bootdevice/by-name/modem
-adsp.*                  /dev/block/platform/bootdevice/by-name/modem
+modem.*                 /dev/block/bootdevice/by-name/modem
+wcnss.*                 /dev/block/bootdevice/by-name/modem
+widevine.*              /dev/block/bootdevice/by-name/modem
+adsp.*                  /dev/block/bootdevice/by-name/modem
