@@ -22,7 +22,7 @@ TARGET_USES_QCA_NFC := other
 TARGET_USES_NQ_NFC := false
 
 PRODUCT_PROPERTY_OVERRIDES += \
-           dalvik.vm.heapgrowthlimit=128m \
+           dalvik.vm.heapgrowthlimit=256m \
            dalvik.vm.heapminfree=4m \
            dalvik.vm.heapstartsize=16m
 $(call inherit-product, device/qcom/common/common64.mk)
@@ -192,3 +192,5 @@ endif
 # Sensor HAL conf file
  PRODUCT_COPY_FILES += \
      device/qcom/msm8952_64/sensors/hals.conf:system/etc/sensors/hals.conf
+
+PRODUCT_AAPT_CONFIG += xlarge large
