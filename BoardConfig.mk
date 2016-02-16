@@ -103,6 +103,9 @@ TARGET_BOARD_SUFFIX := _64
 
 TARGET_LDPRELOAD := libNimsWrap.so
 
+#Enable Keymasetr v0.3
+TARGET_HW_KEYMASTER_V03 := true
+
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 
 # Enable sensor multi HAL
