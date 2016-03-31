@@ -167,6 +167,55 @@ on boot
     chown system drmrpc /sys/devices/soc.0/78b8000.i2c/i2c-4/4-0020/input/input0/secure_touch_enable
     chown system drmrpc /sys/devices/soc.0/78b8000.i2c/i2c-4/4-0020/input/input0/secure_touch
 
+# control gpio of sysled irled ircut iris
+
+#sysled
+    write /sys/class/gpio/export 915
+
+    chmod 0666 /sys/class/gpio/gpio915/direction
+    chmod 0666 /sys/class/gpio/gpio915/value
+
+#irled
+    write /sys/class/gpio/export 904
+
+    chmod 0666 /sys/class/gpio/gpio904/direction
+    chmod 0666 /sys/class/gpio/gpio904/value
+
+#ircut
+    write /sys/class/gpio/export 901
+    write /sys/class/gpio/export 902
+    write /sys/class/gpio/export 987
+    write /sys/class/gpio/export 988
+
+    chmod 0666 /sys/class/gpio/gpio901/direction
+    chmod 0666 /sys/class/gpio/gpio901/value
+    chmod 0666 /sys/class/gpio/gpio902/direction
+    chmod 0666 /sys/class/gpio/gpio902/value
+    chmod 0666 /sys/class/gpio/gpio987/direction
+    chmod 0666 /sys/class/gpio/gpio987/value
+    chmod 0666 /sys/class/gpio/gpio988/direction
+    chmod 0666 /sys/class/gpio/gpio988/value
+
+#iris
+    write /sys/class/gpio/export 910
+    write /sys/class/gpio/export 911
+    write /sys/class/gpio/export 912
+    write /sys/class/gpio/export 913
+
+    chmod 0666 /sys/class/gpio/gpio910/direction
+    chmod 0666 /sys/class/gpio/gpio910/value
+    chmod 0666 /sys/class/gpio/gpio911/direction
+    chmod 0666 /sys/class/gpio/gpio911/value
+    chmod 0666 /sys/class/gpio/gpio912/direction
+    chmod 0666 /sys/class/gpio/gpio912/value
+    chmod 0666 /sys/class/gpio/gpio913/direction
+    chmod 0666 /sys/class/gpio/gpio913/value
+
+#ptz
+    write /sys/class/gpio/export 1014
+    chmod 0666 /sys/class/gpio/gpio1014/direction
+    chmod 0666 /sys/class/gpio/gpio1014/value
+
 service wcnss-service /system/bin/wcnss_service
     class main
     user system
