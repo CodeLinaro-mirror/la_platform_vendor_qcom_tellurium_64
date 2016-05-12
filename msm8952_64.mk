@@ -103,7 +103,6 @@ PRODUCT_COPY_FILES += \
 
 #ANT+ stack
 PRODUCT_PACKAGES += \
-    AntHalService \
     libantradio \
     antradio_app
 PRODUCT_PACKAGES += wcnss_service
