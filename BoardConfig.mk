@@ -1,37 +1,24 @@
-# config.mk
-#
-# Product-specific compile-time definitions.
-#
+# Select the SoC
+$(call set_soc, qcom, msm8952)
 
-TARGET_BOARD_PLATFORM := msm8952
-TARGET_BOOTLOADER_BOARD_NAME := msm8952
+# Add wifi controlller
+$(call add_peripheral, qcom, wifi/wcn3620)
 
-TARGET_COMPILE_WITH_MSM_KERNEL := true
-TARGET_KERNEL_APPEND_DTB := true
-BOARD_USES_GENERIC_AUDIO := true
-
--include $(QCPATH)/common/msm8952_64/BoardConfigVendor.mk
-
-# bring-up overrides
-BOARD_USES_GENERIC_AUDIO := true
-
-# Force camera module to be compiled only in 32-bit mode on 64-bit systems
-# Once camera module can run in the native mode of the system (either
-# 32-bit or 64-bit), the following line should be deleted
-BOARD_QTI_CAMERA_32BIT_ONLY := true
-
-#PCI RCS
-TARGET_USES_PCI_RCS := false
-
-# Enables CSVT
-TARGET_USES_CSVT := true
-
-NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+# Arm64 device.
 TARGET_ARCH := arm64
+
+TARGET_NO_BOOTLOADER := false
+TARGET_NO_KERNEL := false
+BOOTLOADER_PLATFORM := msm8952 # use msm8952 LK configuration
+
 TARGET_ARCH_VARIANT := armv8-a
+TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp
+TARGET_GLOBAL_CPPFLAGS += -mfpu=neon -mfloat-abi=softfp
+TARGET_CPU_VARIANT := generic
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_ABI2 :=
-TARGET_CPU_VARIANT := generic
+
+TARGET_KERNEL_ARCH := $(TARGET_ARCH)
 
 TARGET_2ND_ARCH := arm
 TARGET_2ND_ARCH_VARIANT := armv7-a-neon
@@ -39,102 +26,80 @@ TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := cortex-a53
 
-TARGET_CPU_CORTEX_A53 := true
-
-TARGET_NO_BOOTLOADER := false
-TARGET_NO_KERNEL := false
-BOOTLOADER_GCC_VERSION := arm-eabi-4.8
-BOOTLOADER_PLATFORM := msm8952 # use msm8952 LK configuration
-MALLOC_IMPL := dlmalloc
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 268435456
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 134217728
+BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
 
 TARGET_USERIMAGES_USE_EXT4 := true
-TARGET_USE_MDTP := true
-BOARD_BOOTIMAGE_PARTITION_SIZE := 0x04000000
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x04000000
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2684354560
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 10737418240
-BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
-BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
+BOARD_FLASH_BLOCK_SIZE := 131072
 
-# Enable suspend during charger mode
-BOARD_CHARGER_ENABLE_SUSPEND := true
-BOARD_CHARGER_DISABLE_INIT_BLANK := true
+TARGET_BOARD_INFO_FILE := device/qcom/apq8076_64/board-info.txt
 
-# Added to indicate that protobuf-c is supported in this build
-PROTOBUF_SUPPORTED := false
+PRODUCT_COPY_FILES += \
+    device/qcom/apq8076_64/fstab.qcom:root/fstab.${soc_name}
 
-TARGET_USES_ION := true
-TARGET_USES_NEW_ION_API :=true
-TARGET_USES_QCOM_BSP := true
+# Reuse 32-bit sepolicy
+BOARD_SEPOLICY_DIRS += \
+    device/qcom/apq8076/sepolicy
+
+TARGET_BOARD_PLATFORM := msm8952
+
+TARGET_COMPILE_WITH_MSM_KERNEL := true
+BOARD_USES_QCOM_HARDWARE := true
+
+USE_CAMERA_STUB := false
+BOARD_QTI_CAMERA_V2  := true
+BOARD_QTI_CAMERA_32BIT_ONLY := true
+
+BOARD_USES_ADRENO := true
+HAVE_ADRENO_SOURCE := true
+HAVE_ADRENO_SC_SOURCE := true
+HAVE_ADRENO_FIRMWARE := true
+USE_OPENGL_RENDERER := true
+TARGET_USES_C2D_COMPOSITION := true
+
 TARGET_NO_RPC := true
+TARGET_USES_ION := true
 
-TARGET_TS_MAKEUP := true
+# Enable bluetooth
+BOARD_HAVE_BLUETOOTH_QCOM := true
+QCOM_BT_USE_SMD_TTY := true
+BLUETOOTH_HCI_USE_MCT := true
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/qcom/common/bluetooth
 
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk
-BOARD_KERNEL_SEPARATED_DT := true
-
-BOARD_KERNEL_BASE        := 0x80000000
-BOARD_KERNEL_PAGESIZE    := 2048
-BOARD_KERNEL_TAGS_OFFSET := 0x01E00000
-BOARD_RAMDISK_OFFSET     := 0x02000000
+CHROMATIX_VERSION := 0308
 
 TARGET_USES_AOSP := false
-TARGET_KERNEL_ARCH := arm64
+
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
-TARGET_USES_UNCOMPRESSED_KERNEL := false
 
-# Shader cache config options
-# Maximum size of the  GLES Shaders that can be cached for reuse.
-# Increase the size if shaders of size greater than 12KB are used.
-MAX_EGL_CACHE_KEY_SIZE := 12*1024
+BOARD_KERNEL_PAGESIZE := 2048
+TARGET_BOOTIMG_SIGNED := true
+PRODUCT_SUPPORTS_VERITY := true
+ABOOT_MULTIPLE_BOOT_SLOT := true
+ABOOT_DISABLE_CHARGER_DETECTION := true
+ABOOT_NO_CACHE_PARTITON := true
+ABOOT_GETVAR_DYNAMIC_GETTERS := true
 
-# Maximum GLES shader cache size for each app to store the compiled shader
-# binaries. Decrease the size if RAM or Flash Storage size is a limitation
-# of the device.
-MAX_EGL_CACHE_SIZE := 2048*1024
+BOOTLOADER_GCC_VERSION := arm-linux-androideabi-4.9
 
-BOARD_EGL_CFG := device/qcom/msm8952_64/egl.cfg
-TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
-# Add NON-HLOS files for ota upgrade
-ADD_RADIO_FILES := true
-TARGET_RECOVERY_UPDATER_LIBS += librecovery_updater_msm
-TARGET_INIT_VENDOR_LIB := libinit_msm
+FIPS_MAKE_ENABLE := false
+FIDO_MAKE_ENABLE := false
+MDTP_MAKE_ENABLE := false
+QSSP_RTIC_MAKE_ENABLE := false
+QMP_MAKE_ENABLE := false
+DRM_MAKE_ENABLE := false
 
-#add suffix variable to uniquely identify the board
-TARGET_BOARD_SUFFIX := _64
+USESECIMAGETOOL := true
+# Gensecimage generation of signed apps bootloader
+QTI_GENSECIMAGE_MSM_IDS := 8916
+# Use signed image as default
+QTI_GENSECIMAGE_SIGNED_DEFAULT := 8916
+#SECIMAGE tool feature flags
+export USES_SEC_POLICY_DEFAULT_SUBFOLDER_SIGN=1
+export USES_SEC_POLICY_INTEGRITY_CHECK=1
 
-TARGET_LDPRELOAD := libNimsWrap.so
-
-# Enable sensor multi HAL
-USE_SENSOR_MULTI_HAL := true
-
-#Enable peripheral manager
-TARGET_PER_MGR_ENABLED := true
-
-#Enable HW based full disk encryption
-TARGET_HW_DISK_ENCRYPTION := true
-TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
-
-TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS := true
-
-MAX_VIRTUAL_DISPLAY_DIMENSION := 2048
-
-# Enable dex pre-opt to speed up initial boot
-ifeq ($(HOST_OS),linux)
-  ifeq ($(WITH_DEXPREOPT),)
-    WITH_DEXPREOPT := true
-    WITH_DEXPREOPT_PIC := true
-    ifneq ($(TARGET_BUILD_VARIANT),user)
-      # Retain classes.dex in APK's for non-user builds
-      DEX_PREOPT_DEFAULT := nostripping
-    endif
-  endif
-endif
-
-FEATURE_QCRIL_UIM_SAP_SERVER_MODE := true
-
-BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
+# Must be defined at the end of the file
+$(call add_device_packages)
