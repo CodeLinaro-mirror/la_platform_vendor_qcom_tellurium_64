@@ -44,6 +44,8 @@ BOARD_SEPOLICY_DIRS += \
     device/qcom/apq8076/sepolicy
 
 TARGET_BOARD_PLATFORM := msm8952
+#add suffix variable to uniquely identify the board
+TARGET_BOARD_SUFFIX := _64
 
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 BOARD_USES_QCOM_HARDWARE := true
