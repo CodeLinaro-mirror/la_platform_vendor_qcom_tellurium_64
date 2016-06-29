@@ -44,7 +44,11 @@ TARGET_CPU_CORTEX_A53 := true
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
 BOOTLOADER_GCC_VERSION := arm-eabi-4.8
+ifeq ($(TARGET_PRODUCT),msm8952_ipc)
+BOOTLOADER_PLATFORM := msm8952_ipc # use msm8952_ipc LK configuration
+else
 BOOTLOADER_PLATFORM := msm8952 # use msm8952 LK configuration
+endif
 MALLOC_IMPL := dlmalloc
 
 TARGET_USERIMAGES_USE_EXT4 := true
