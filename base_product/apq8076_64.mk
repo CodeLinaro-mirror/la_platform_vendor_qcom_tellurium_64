@@ -1,6 +1,8 @@
 # Test artifact
 BOARD_PRODUCT_TEST_ARTIFACT := true
 
+TARGET_BOARD_PLATFORM := msm8952
+
 $(call inherit-product, device/generic/brillo/brillo_base.mk)
 $(call inherit-product, device/qcom/common/common.mk)
 $(call inherit-product-if-exists, external/roboto-fonts/fonts.mk)

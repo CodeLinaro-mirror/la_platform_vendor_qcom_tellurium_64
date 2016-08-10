@@ -43,7 +43,6 @@ PRODUCT_COPY_FILES += \
 BOARD_SEPOLICY_DIRS += \
     device/qcom/apq8076/sepolicy
 
-TARGET_BOARD_PLATFORM := msm8952
 #add suffix variable to uniquely identify the board
 TARGET_BOARD_SUFFIX := _64
 
