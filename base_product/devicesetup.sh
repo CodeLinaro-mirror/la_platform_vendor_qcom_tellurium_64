@@ -26,3 +26,4 @@
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 add_lunch_combo apq8076_64-userdebug
+add_lunch_combo apq8076_64-eng
