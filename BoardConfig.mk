@@ -39,6 +39,11 @@ TARGET_BOARD_INFO_FILE := device/qcom/apq8076_64/board-info.txt
 PRODUCT_COPY_FILES += \
     device/qcom/apq8076_64/fstab.qcom:root/fstab.${soc_name}
 
+# MSM IRQ Balancer configuration file
+PRODUCT_COPY_FILES += \
+    device/qcom/apq8076_64/msm_irqbalance.conf:system/vendor/etc/msm_irqbalance.conf \
+    device/qcom/apq8076_64/msm_irqbalance_little_big.conf:system/vendor/etc/msm_irqbalance_little_big.conf
+
 # Reuse 32-bit sepolicy
 BOARD_SEPOLICY_DIRS += \
     device/qcom/apq8076/sepolicy
