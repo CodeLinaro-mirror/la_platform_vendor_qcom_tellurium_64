@@ -223,3 +223,9 @@ camera.lowpower.record.enable=1
 sched.colocate.enable=1
 
 persist.radio.lw_enabled=true
+
+#EoGRE properties
+persist.sys.eogre.serverip=49.44.18.16
+persist.sys.eogre.vlanid=4004
+persist.sys.eogre.grekey=12345
+persist.sys.disable_eogre=true
