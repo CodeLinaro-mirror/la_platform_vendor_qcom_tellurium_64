@@ -42,7 +42,7 @@ PRODUCT_COPY_FILES += device/qcom/msm8952_32/media/media_profiles_8952.xml:syste
                       device/qcom/msm8952_32/media/media_codecs_performance_8952.xml:system/vendor/etc/media_codecs_performance.xml \
                       device/qcom/msm8952_32/media/media_codecs_performance_8956.xml:system/vendor/etc/media_codecs_performance_8956.xml \
                       device/qcom/msm8952_32/media/media_codecs_8956_v1.xml:system/vendor/etc/media_codecs_8956_v1.xml \
-                      device/qcom/msm8952_32/media/media_codecs_performance_8956_v1.xml:system/vendoretc/media_codecs_performance_8956_v1.xml
+                      device/qcom/msm8952_32/media/media_codecs_performance_8956_v1.xml:system/vendor/etc/media_codecs_performance_8956_v1.xml
 endif
 
 # video seccomp policy files
