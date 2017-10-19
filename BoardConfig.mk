@@ -118,12 +118,12 @@ TARGET_PER_MGR_ENABLED := true
 
 ifeq ($(TARGET_USES_AOSP), true)
 #Enable HW based full disk encryption
-TARGET_HW_DISK_ENCRYPTION := false
+  SDCLANG := true
+  TARGET_HW_DISK_ENCRYPTION := true
+  TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
 else
-SDCLANG := true
-TARGET_HW_DISK_ENCRYPTION := true
+  TARGET_HW_DISK_ENCRYPTION := false
 endif
-TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
 
 TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS := true
 
