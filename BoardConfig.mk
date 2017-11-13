@@ -117,14 +117,10 @@ USE_SENSOR_MULTI_HAL := true
 #Enable peripheral manager
 TARGET_PER_MGR_ENABLED := true
 
-ifeq ($(TARGET_USES_AOSP), true)
 #Enable HW based full disk encryption
   SDCLANG := true
   TARGET_HW_DISK_ENCRYPTION := true
   TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
-else
-  TARGET_HW_DISK_ENCRYPTION := false
-endif
 
 TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS := true
 
