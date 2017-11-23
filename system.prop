@@ -157,8 +157,8 @@ persist.debug.8976.config=true
 camera.hal1.packagelist=com.skype.raider,com.google.android.talk
 
 #properties for limiting preview size in camera
-camera.display.umax=1920x1080
-camera.display.lmax=1280x720
+persist.vendor.camera.display.umax=1920x1080
+persist.vendor.camera.display.lmax=1280x720
 
 #In video expect camera time source as monotonic
 media.camera.ts.monotonic=1
