@@ -7,6 +7,9 @@ TARGET_USES_HWC2 := true
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8952_64/overlay
 
+# Enable SOTER in keymaster
+TARGET_ENABLE_SOTER := true
+
 ifeq ($(TARGET_USES_AOSP), true)
 # Add QC Video Enhancements flag
 else
