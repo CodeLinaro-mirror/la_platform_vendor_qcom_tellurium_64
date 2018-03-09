@@ -65,6 +65,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
            dalvik.vm.heapstartsize=16m
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/qcom/common/common64.mk)
+$(call inherit-product-if-exists, build/make/target/product/product_launched_with_n.mk)
 
 PRODUCT_NAME := msm8952_64
 PRODUCT_DEVICE := msm8952_64
